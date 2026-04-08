@@ -1,0 +1,28 @@
+<Project>
+  <PropertyGroup>
+    <BuildUsingArcGISNuGetPackages Condition="'$(BuildUsingArcGISNuGetPackages)'==''">false</BuildUsingArcGISNuGetPackages>
+    <ArcGISNugetPackageVersion Condition="'$(ArcGISNugetPackageVersion)'==''">$(AGS_RUNTIME_VERSION)</ArcGISNugetPackageVersion>
+  </PropertyGroup>
+
+  <Choose>
+    <When Condition="'$(BuildUsingArcGISNuGetPackages)'!='true'">
+      <ItemGroup>
+        <ProjectReference Include="..\..\Esri.ArcGISRuntime\Esri.ArcGISRuntime.csproj" />
+        <ProjectReference Include="..\..\Esri.ArcGISRuntime.UI\Esri.ArcGISRuntime.Maui\Esri.ArcGISRuntime.Maui.csproj" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <PackageReference Include="Esri.ArcGISRuntime">
+          <Version>$(ArcGISNugetPackageVersion)</Version>
+        </PackageReference>
+        <PackageReference Include="Esri.ArcGISRuntime.Maui">
+          <Version>$(ArcGISNugetPackageVersion)</Version>
+        </PackageReference>
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
+
+  <Import Project="..\..\..\build\LocalRef\Esri.ArcGISRuntime.All.LocalRef.targets"
+          Condition="'$(BuildUsingArcGISNuGetPackages)'!='true'" />
+</Project>
